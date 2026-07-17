@@ -9,20 +9,17 @@ import '../../domain/models/interview_model.dart';
 class AIService {
   final DioClient _dioClient;
   final String _apiKey;
-
+  
   AIService(this._dioClient, this._apiKey);
-
   Dio get dio => _dioClient.dio;
-
   String get _baseUrl =>
       'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
 
   Future<String> _generateRawContent(String prompt) async {
     if (_apiKey.isEmpty) {
       throw Exception(
-          "API Key is missing. Please go to settings and add your Google Gemini API Key.");
+          "API Key is missing.Please go to settings and add your Google Gemini API Key.");
     }
-
     final url = '$_baseUrl?key=$_apiKey';
     final requestBody = {
       "contents": [
